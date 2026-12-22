@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects | Biruktayit Habtegiorgis</title>
+  <meta name="description" content="Research, coursework and personal projects in AI security and software by Biruktayit Habtegiorgis.">
+  <link rel="canonical" href="https://biruk-hg.github.io/projects.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Projects | Biruktayit Habtegiorgis">
+  <meta property="og:description" content="Research, coursework and personal projects in AI security and software by Biruktayit Habtegiorgis.">
+  <meta property="og:url" content="https://biruk-hg.github.io/projects.html">
+  <meta property="og:image" content="https://biruk-hg.github.io/assets/headshot.jpg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/italiana.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="wrap" aria-label="Main">
+    <a class="name" href="index.html">Biruktayit Habtegiorgis</a>
+    <ul><li><a href="index.html">Home</a></li><li><a href="projects.html" aria-current="page">Projects</a></li><li><a href="about.html">About</a></li><li><a href="#contact">Contact</a></li></ul>
+  </nav>
+</header>
+<main id="main">
+<div class="wrap title"><h1>Projects</h1><p class="lead">Research, coursework and personal projects in AI security and software.</p></div>
+<div class="wrap">
+  <article class="project" id="user-study">
+    <h2>Phishing user study</h2>
+    <p class="lead">An IRB-approved study of how people decide whether a website is safe.</p>
+    <div class="cols">
+      <dl class="meta"><div><dt>Role</dt><dd>Undergraduate research assistant</dd></div><div><dt>Dates</dt><dd>June 2024 to December 2025</dd></div><div><dt>Context</dt><dd>Trinity College, MobyPhish project</dd></div></dl>
+      <div>
+        <h3>Overview</h3><p>Attackers rely on small details that most people miss. I designed and led a study with 30 participants to measure how people respond to two deceptive techniques: lookalike web addresses and downgraded security certificates.</p><p>The study was part of MobyPhish, a browser extension and email plugin that warns people about suspicious messages and sites.</p>
+        <h3>My work</h3><ul><li>Recreated both techniques in a controlled setting by building realistic legitimate and phishing websites</li><li>Wrote the research protocol, consent documents and surveys for IRB approval</li><li>Ran the study with 30 participants</li></ul>
+        <h3>Outcome</h3><p>The work shaped the question I still care about most: when a security tool correctly warns someone, why do they misread or ignore it?</p><p>Supervised by Prof. Ewa Syta and Dr. Amir Herzberg.</p>
+        
+      </div>
+    </div>
+  </article>
+  <article class="project" id="poisoned-inbox">
+    <h2>Poisoned Inbox</h2>
+    <p class="lead">An AI email assistant built to test how hidden instructions in emails can hijack it.</p>
+    <div class="cols">
+      <dl class="meta"><div><dt>Role</dt><dd>Designer and developer</dd></div><div><dt>Dates</dt><dd>November 2026 to now</dd></div><div><dt>Context</dt><dd>Personal project in Python and Hugging Face</dd></div></dl>
+      <div>
+        <h3>Overview</h3><p>AI assistants read messages from strangers, and those messages can carry instructions meant for the assistant instead of the person. I'm building an LLM email assistant so I can attack it, see what works, and design defenses.</p>
+        <h3>My work</h3><ul><li>Building the email assistant in Python</li><li>Designing prompt injection attacks against it</li><li>Designing and testing defenses, guided by the OWASP Top 10 for LLM Applications</li></ul>
+        <h3>Status</h3><p>In progress.</p>
+        <p><a class="more" href="https://github.com/biruk-hg/poisoned-inbox" target="_blank" rel="noopener">View the Poisoned Inbox code on GitHub</a></p>
+      </div>
+    </div>
+  </article>
+  <article class="project" id="capstone">
+    <h2>Historical AI chatbot</h2>
+    <p class="lead">An AI chatbot for a 3D reconstruction of a historic British place, with answers based on real sources.</p>
+    <div class="cols">
+      <dl class="meta"><div><dt>Role</dt><dd>Research, data and chatbot development</dd></div><div><dt>Dates</dt><dd>November 2026 to May 2027</dd></div><div><dt>Context</dt><dd>Senior capstone, Trinity College</dd></div></dl>
+      <div>
+        <h3>Overview</h3><p>My team is developing a 3D reconstruction that visitors can explore. I'm adding a chatbot so they can ask questions of the people who lived and worked there, and get answers that are faithful to the historical record.</p>
+        <h3>My work</h3><ul><li>Audit the historical data behind the project</li><li>Build the chatbot with the Gemini API and define each character</li><li>Set the rules for which sources it can use</li><li>Test how often it makes claims the sources do not support</li></ul>
+        <h3>Status</h3><p>In progress, with a public demo planned for the end of May 2027.</p>
+        
+      </div>
+    </div>
+  </article>
+  <article class="project" id="conker">
+    <h2>Conker</h2>
+    <p class="lead">A web version of a complex card game my family plays, so we can play together from anywhere.</p>
+    <div class="cols">
+      <dl class="meta"><div><dt>Role</dt><dd>Designer and developer</dd></div><div><dt>Dates</dt><dd>December 2026 to now</dd></div><div><dt>Context</dt><dd>Personal project in Python and FastAPI</dd></div></dl>
+      <div>
+        <h3>Overview</h3><p>My family plays Conker (ኮንከር) in person with real decks, but we live in different parts of the world. I turned the rules into a game anyone can open in a browser.</p>
+        <h3>My work</h3><ul><li>Scoped the simplest first version, then directed AI coding tools to build it</li><li>Took it from a rules engine to a web table with computer opponents</li><li>Backed it with more than 200 automated tests</li></ul>
+        <h3>Status</h3><p>Playable in the browser, and still improving.</p>
+        <p><a class="more" href="https://github.com/biruk-hg/conker-game" target="_blank" rel="noopener">View the Conker code on GitHub</a></p>
+      </div>
+    </div>
+  </article>
+</div>
+</main>
+<footer id="contact" class="site-footer">
+  <div class="wrap">
+    <div>
+      <h2>Contact</h2>
+      <p>I'm looking for a full-time role in AI security starting in 2027, and I'm open to relocating.</p>
+    </div>
+    <dl>
+      <dt>Email</dt><dd><a href="mailto:biruktayithabtegiorgis@gmail.com">biruktayithabtegiorgis@gmail.com</a></dd>
+      <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/biruk-hg" target="_blank" rel="noopener">linkedin.com/in/biruk-hg</a></dd>
+      <dt>GitHub</dt><dd><a href="https://github.com/biruk-hg" target="_blank" rel="noopener">github.com/biruk-hg</a></dd>
+      <dt>Résumé</dt><dd><a href="assets/Biruktayit-Habtegiorgis-Resume.pdf" target="_blank" rel="noopener">Download PDF</a></dd>
+    </dl>
+  </div>
+</footer>
+</body>
+</html>
