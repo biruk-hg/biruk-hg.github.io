@@ -69,7 +69,7 @@ main li + li { margin-top: 7px; }
 .title .lead { margin-top: 16px; }
 .project { border-top: 1px solid var(--line); padding-block: 64px; scroll-margin-top: 12px; }
 .project h2 { font-size: 52px; line-height: 1.05; }
-.project .lead { margin: 10px 0 36px; }
+.project h2 { margin-bottom: 32px; }
 .cols { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 32px 64px; }
 .cols h3 { font-size: 18px; margin: 28px 0 8px; }
 .cols h3:first-child { margin-top: 0; }
@@ -78,6 +78,17 @@ main li + li { margin-top: 7px; }
 .meta div + div { margin-top: 14px; }
 .meta dt { font-size: 16px; color: var(--muted); }
 .meta dd { line-height: 1.4; color: var(--ink); }
+
+/* FAQs */
+.faqs { border-top: 1px solid #c3cbd2; }
+.faqs details { border-bottom: 1px solid #c3cbd2; }
+.faqs summary { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 18px 0; font-size: 21px; line-height: 1.35; font-weight: 600; color: var(--ink); cursor: pointer; list-style: none; }
+.faqs summary::-webkit-details-marker { display: none; }
+.faqs summary::after { content: ""; flex: none; width: 10px; height: 10px; margin: -5px 5px 0 0; border: solid var(--accent); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .2s; }
+.faqs details[open] summary::after { transform: translateY(5px) rotate(225deg); }
+.faqs summary:hover { color: var(--accent); }
+.faqs summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.faqs p { max-width: 36em; padding-bottom: 24px; }
 
 /* Outside work */
 .split h1 { font-size: 42px; line-height: 1.08; }
@@ -128,5 +139,5 @@ main li + li { margin-top: 7px; }
   .hero .wrap, .band { padding-block: 56px; }
   .project h2 { font-size: 44px; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .zoom, .arrive { animation: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .zoom, .arrive { animation: none; } .faqs summary::after { transition: none; } }
 @media print { .site-header, .skip, .actions { display: none; } }

@@ -6,13 +6,13 @@
   var says = root.querySelector('.says'), next = root.querySelector('.next'), play = root.querySelector('.play');
   var chips = [].slice.call(root.querySelectorAll('.chips button'));
   var START = says.textContent;
-  var countries = { sz: 'Eswatini, where I grew up.', fr: 'France. I went to Paris.', es: 'Spain. I went to Barcelona.' };
+  var countries = { et: 'Ethiopia, where I am from.', sz: 'Eswatini, where I grew up.', za: 'South Africa.', mu: 'Mauritius.', it: 'Italy.', fr: 'France. I went to Paris.', es: 'Spain. I went to Barcelona.' };
   var states = {
     ct: 'Connecticut, where I go to college.', ny: 'New York, where I interned at Bloomberg.', ma: 'Massachusetts.', nj: 'New Jersey.',
     wa: 'Washington.', va: 'Virginia.', md: 'Maryland.', tx: 'Texas.'
   };
   var US = 'Eight states so far: Connecticut, Maryland, Massachusetts, New Jersey, New York, Texas, Virginia and Washington.';
-  var rounds = [['fr', 'France'], ['es', 'Spain'], ['sz', 'Eswatini'], ['wa', 'Washington'], ['va', 'Virginia'], ['ct', 'Connecticut']];
+  var rounds = [['et', 'Ethiopia'], ['it', 'Italy'], ['sz', 'Eswatini'], ['wa', 'Washington'], ['va', 'Virginia'], ['ct', 'Connecticut']];
   var round = -1, score = 0, answered = false, timer;
 
   function all(sel) { return [].slice.call(root.querySelectorAll(sel)); }
