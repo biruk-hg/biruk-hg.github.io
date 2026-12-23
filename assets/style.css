@@ -40,7 +40,6 @@ main li + li { margin-top: 7px; }
 .hero .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 44px 72px; padding-block: 84px; }
 .intro { flex: 1.6 1 440px; min-width: 0; }
 .intro .lead { margin-top: 22px; font-size: 23px; line-height: 1.45; color: var(--ink); max-width: 26em; }
-.intro .lead + p { margin-top: 16px; max-width: 34em; }
 .hero img { flex: 1 1 280px; width: 100%; max-width: 380px; height: auto; border-radius: 4px; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
 .button { padding: 12px 23px; border: 1px solid #8894a0; border-radius: 4px; color: var(--ink); font-weight: 600; text-decoration: none; }
