@@ -91,9 +91,14 @@ main li + li { margin-top: 7px; }
 
 /* Outside work */
 .split h1 { font-size: 42px; line-height: 1.08; }
-.places { margin-top: 40px; }
+.places { margin-top: 60px; border-top: 1px solid var(--line); padding-top: 36px; }
+.places .lead { margin-top: 6px; }
 .places-bar, .chips { display: flex; flex-wrap: wrap; gap: 10px; }
-.places-bar { justify-content: space-between; }
+.places-bar { justify-content: space-between; align-items: center; margin-top: 24px; }
+.places .key { display: flex; flex-wrap: wrap; gap: 6px 24px; margin: 0; padding: 0; list-style: none; }
+.key li { display: flex; align-items: center; gap: 9px; margin: 0; }
+.key span { width: 16px; height: 16px; border-radius: 3px; background: #6fa395; }
+.key .want span { background: #e0ad4e; }
 .places button { min-height: 44px; padding: 8px 18px; border: 1px solid #8894a0; border-radius: 4px; background: #fff; color: var(--ink); font: 600 17px/1.4 var(--body); cursor: pointer; }
 .places button:hover { border-color: var(--ink); }
 .places button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
@@ -105,6 +110,10 @@ main li + li { margin-top: 7px; }
 .stage [data-k] { fill: #6fa395; cursor: pointer; transition: fill .15s; }
 .stage circle { stroke: #fff; stroke-width: 1.5; }
 .stage [data-k]:hover, .stage [data-k].on { fill: var(--accent); }
+.stage .want { fill: #e0ad4e; }
+.stage .want:hover, .stage .want.on { fill: #b67d17; }
+.stage path:focus { outline: none; }
+.stage path:focus-visible { stroke: var(--ink); stroke-width: 2.5; }
 .playing .stage path, .playing .stage circle { fill: #dbe1e6; cursor: crosshair; }
 .playing .stage circle { visibility: hidden; }
 .playing .stage path:hover { fill: #bcc7cf; }
@@ -118,7 +127,7 @@ main li + li { margin-top: 7px; }
 @keyframes arrive { from { transform: scale(.86); opacity: 0; } }
 .places-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; min-height: 60px; }
 .says { flex: 1 1 260px; font-size: 21px; line-height: 1.45; color: var(--ink); }
-.fun { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px 40px; margin-top: 44px; border-top: 1px solid var(--line); padding-top: 32px; }
+.fun { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 28px 40px; }
 .fun p { margin-top: 6px; }
 
 /* Footer */

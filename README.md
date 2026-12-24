@@ -6,7 +6,7 @@ It is plain HTML and CSS with no build step, plus one small script for the map.
 
 - `index.html`: home, experience, education and skills
 - `projects.html`: project details
-- `about.html`: background, FAQs and the travel map
+- `about.html`: background, interests, the travel map and FAQs
 - `assets/`: styles, fonts, map script, headshot and résumé
 
 To preview it, open `index.html` in a browser. To update the résumé, replace the PDF in `assets/` and keep the same file name.
