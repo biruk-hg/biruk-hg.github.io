@@ -73,6 +73,7 @@ main li + li { margin-top: 7px; }
 .cols h3 { font-size: 18px; margin: 28px 0 8px; }
 .cols h3:first-child { margin-top: 0; }
 .cols p + p { margin-top: 10px; }
+.cols h3.job { font-size: 21px; line-height: 1.35; margin-bottom: 12px; color: var(--accent); }
 .more { display: inline-block; margin-top: 14px; padding: 6px 0; font-weight: 600; }
 .meta div + div { margin-top: 14px; }
 .meta dt { font-size: 16px; color: var(--muted); }
@@ -141,6 +142,7 @@ main li + li { margin-top: 7px; }
 .site-footer a { display: inline-block; padding: 9px 0; color: #fff; overflow-wrap: anywhere; }
 .site-footer a:focus-visible { outline-color: #fff; }
 
+@media (max-width: 480px) { .site-header ul { width: 100%; justify-content: space-between; gap: 0 8px; } .site-header ul a { font-size: 16px; } }
 @media (max-width: 760px) {
   .split, .cols { grid-template-columns: minmax(0, 1fr); }
   .facts div { grid-template-columns: minmax(0, 1fr); }
