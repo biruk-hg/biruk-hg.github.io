@@ -137,6 +137,7 @@ main li + li { margin-top: 7px; }
 .site-footer .wrap > div { flex: 1 1 360px; }
 .site-footer h2 { color: #fff; font-size: 48px; margin-bottom: 14px; }
 .site-footer p { max-width: 30em; }
+.site-footer .updated { flex: 1 0 100%; max-width: none; padding-top: 24px; border-top: 1px solid #35424f; color: #a9b4be; font-size: 16px; }
 .site-footer dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 28px; align-items: center; }
 .site-footer dt { color: #a9b4be; }
 .site-footer a { display: inline-block; padding: 9px 0; color: #fff; overflow-wrap: anywhere; }
