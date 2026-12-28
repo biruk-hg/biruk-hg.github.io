@@ -2,7 +2,7 @@
 
 My portfolio site: https://biruk-hg.github.io
 
-It is plain HTML and CSS with no build step, plus one small script for the map.
+It is plain HTML and CSS with no build step, plus three small scripts: the travel map, the home page's opening animation, and decorations for Ethiopian Orthodox feasts (Enkutatash, Meskel, Genna, Timket, Hosanna and Fasika), with dates worked out from the Ethiopian calendar. To preview a feast, add `?festive=genna` (or another feast's name) to any page's address.
 
 - `index.html`: home, education and skills
 - `experience.html`: work, research and leadership

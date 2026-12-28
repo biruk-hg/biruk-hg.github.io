@@ -143,6 +143,43 @@ main li + li { margin-top: 7px; }
 .site-footer a { display: inline-block; padding: 9px 0; color: #fff; overflow-wrap: anywhere; }
 .site-footer a:focus-visible { outline-color: #fff; }
 
+/* Home opening: the name types out, then everything else fades in (assets/intro.js) */
+.opening .site-header, .opening .hero .lead, .opening .hero .actions, .opening .hero img,
+.opening main > section:not(.hero), .opening .site-footer { opacity: 0; }
+.opening .hero h1 { visibility: hidden; }
+.opening body { overflow: hidden; }
+.typer { position: fixed; z-index: 10; margin: 0; color: var(--ink); white-space: normal; pointer-events: none; }
+.typer span { visibility: hidden; }
+.typer i { position: absolute; width: 3px; margin-left: 4px; background: var(--accent); animation: blink .9s steps(1) infinite; transition: opacity .2s; }
+.typer.move { transition: transform .9s cubic-bezier(.65, 0, .35, 1); }
+@keyframes blink { 50% { opacity: 0; } }
+.opened .site-header { animation: rise .6s ease-out both; }
+.opened .hero .lead { animation: rise .6s ease-out .12s both; }
+.opened .hero .actions { animation: rise .6s ease-out .24s both; }
+.opened .hero img { animation: rise .7s ease-out .32s both; }
+.opened main > section:not(.hero), .opened .site-footer { animation: rise .7s ease-out .44s both; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+
+/* Feast decorations (assets/festive.js): decorative only, never in the way */
+.site-header { position: relative; }
+.festive { position: absolute; left: 0; right: 0; top: 100%; height: 52px; overflow: hidden; pointer-events: none; z-index: 1; }
+.festive svg { display: block; }
+.festive .wire { fill: none; stroke: #6b7782; stroke-width: 1.2; }
+.festive .orn { transform-box: fill-box; transform-origin: 50% 0; }
+.sway .orn { animation: sway 3.2s ease-in-out infinite alternate; }
+.twinkle .glow { animation: twinkle 2.6s ease-in-out infinite; filter: drop-shadow(0 0 3px currentColor); }
+.flicker .glow { animation: flicker 1.3s ease-in-out infinite alternate; filter: drop-shadow(0 0 3px currentColor); }
+@keyframes sway { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
+@keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+@keyframes flicker { from { opacity: .75; transform: scaleY(.9); } to { opacity: 1; transform: scaleY(1.08); } }
+.festive .orn .glow { animation-delay: inherit; }
+.flicker .glow { transform-box: fill-box; transform-origin: 50% 100%; }
+.site-footer .festive-note { flex: 1 0 100%; max-width: none; color: #fff; font-size: 17px; }
+.site-footer .festive-note span { margin-right: 6px; color: #f2c94c; }
+.festive-fall { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 5; }
+.festive-fall span { position: absolute; top: -30px; opacity: .9; animation: fall linear both; }
+@keyframes fall { to { transform: translate(40px, 105vh) rotate(320deg); opacity: .5; } }
+
 @media (max-width: 480px) { .site-header ul { width: 100%; justify-content: space-between; gap: 0 8px; } .site-header ul a { font-size: 16px; } }
 @media (max-width: 760px) {
   .split, .cols { grid-template-columns: minmax(0, 1fr); }
@@ -150,5 +187,5 @@ main li + li { margin-top: 7px; }
   .hero .wrap, .band { padding-block: 56px; }
   .project h2 { font-size: 44px; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .zoom, .arrive { animation: none; } .faqs summary::after { transition: none; } }
-@media print { .site-header, .skip, .actions { display: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .zoom, .arrive, .festive .orn, .festive .glow { animation: none; } .faqs summary::after { transition: none; } }
+@media print { .site-header, .skip, .actions, .festive-note, .festive-fall { display: none; } }

@@ -14,6 +14,8 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/italiana.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/style.css">
+  <script>try{if(!sessionStorage.getItem("intro")&&!location.hash&&!matchMedia("(prefers-reduced-motion: reduce)").matches){sessionStorage.setItem("intro","1");document.documentElement.classList.add("opening");window.introFallback=setTimeout(function(){document.documentElement.classList.remove("opening")},4000)}}catch(e){}</script>
+  <script src="assets/intro.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -85,5 +87,6 @@
     <p class="updated">Last updated <time datetime="2026-12-25">December 25, 2026</time></p>
   </div>
 </footer>
+<script src="assets/festive.js" defer></script>
 </body>
 </html>
