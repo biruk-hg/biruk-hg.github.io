@@ -1,5 +1,6 @@
 // Small decorations for Ethiopian Orthodox (EOTC) feasts, worked out from the Ethiopian calendar.
-// A garland hangs under the header and a short greeting sits in the footer. Nothing is clickable.
+// Small ornaments fall over the page like snow, a button in the header stops them, and a short
+// greeting sits in the footer.
 // Preview any feast with ?festive=enkutatash, meskel, genna, timket, hosanna or fasika.
 (function () {
   var header = document.querySelector('.site-header');
@@ -50,54 +51,30 @@
   })[0];
   if (!feast) return;
 
-  // Ornaments are drawn hanging from (0, 0).
-  var GREEN = '#2e8b57', GOLD = '#e8b931', RED = '#c8423b';
-  var bulb = function (c) { return '<rect x="-2.5" y="0" width="5" height="5" rx="1" fill="#4a5560"/><ellipse class="glow" cx="0" cy="11" rx="4.5" ry="7" fill="' + c + '" style="color:' + c + '"/>'; };
-  var flower = '<line x1="0" y1="0" x2="0" y2="6" stroke="' + GREEN + '" stroke-width="1.4"/><g transform="translate(0 13)">' +
-    [0, 45, 90, 135, 180, 225, 270, 315].map(function (a) { return '<ellipse rx="2.6" ry="6" transform="rotate(' + a + ') translate(0 -5.5)" fill="#f6c628"/>'; }).join('') +
-    '<circle r="3.6" fill="#c9861c"/></g>';
-  var cross = '<line x1="0" y1="0" x2="0" y2="4" stroke="#8a6d1d" stroke-width="1.2"/><g transform="translate(0 15)" fill="' + GOLD + '">' +
-    '<rect x="-1.8" y="-10" width="3.6" height="20" rx="1"/><rect x="-10" y="-1.8" width="20" height="3.6" rx="1"/>' +
-    '<circle cx="0" cy="-10" r="2.6"/><circle cx="0" cy="10" r="2.6"/><circle cx="-10" cy="0" r="2.6"/><circle cx="10" cy="0" r="2.6"/></g>';
+  // Ornaments. Each is a small SVG: [viewBox, drawing].
+  var GREEN = '#2e8b57', GOLD = '#e8b931', RED = '#c8423b', BLUE = '#4f86c6', PURPLE = '#6b3fa0';
+  var bulb = function (c) { return ['-9 -4 18 26', '<ellipse cx="0" cy="11" rx="8.5" ry="10.5" fill="' + c + '" opacity=".22"/><rect x="-2.5" y="-1" width="5" height="6" rx="1" fill="#4a5560"/><ellipse cx="0" cy="11" rx="5" ry="7.5" fill="' + c + '"/><ellipse cx="-1.6" cy="8.5" rx="1.2" ry="2.4" fill="#fff" opacity=".6"/>']; };
+  var flower = ['-12 -12 24 24', [0, 45, 90, 135, 180, 225, 270, 315].map(function (a) { return '<ellipse rx="2.6" ry="6" transform="rotate(' + a + ') translate(0 -5.5)" fill="#f6c628"/>'; }).join('') + '<circle r="3.6" fill="#c9861c"/>'];
+  var cross = ['-13 -13 26 26', '<g fill="' + GOLD + '"><rect x="-1.8" y="-10" width="3.6" height="20" rx="1"/><rect x="-10" y="-1.8" width="20" height="3.6" rx="1"/>' +
+    '<circle cx="0" cy="-10" r="2.6"/><circle cx="0" cy="10" r="2.6"/><circle cx="-10" cy="0" r="2.6"/><circle cx="10" cy="0" r="2.6"/></g>'];
   var umbrella = function (c) {
-    return '<line x1="0" y1="0" x2="0" y2="4" stroke="#4a5560" stroke-width="1.2"/>' +
-      '<path d="M-13 15 Q0 -1 13 15 Z" fill="' + c + '"/><path d="M-13 15 Q0 9 13 15" fill="none" stroke="' + GOLD + '" stroke-width="2" stroke-dasharray="1.5 2"/>' +
-      '<line x1="0" y1="15" x2="0" y2="27" stroke="#6b5130" stroke-width="1.6"/>';
+    return ['-15 0 30 30', '<line x1="0" y1="8" x2="0" y2="29" stroke="#6b5130" stroke-width="1.8"/><path d="M-13 17 Q0 -9 13 17 Z" fill="' + c + '"/><path d="M-13 17 Q0 12 13 17" fill="none" stroke="' + GOLD + '" stroke-width="2.4" stroke-dasharray="1.5 1.6"/>'];
   };
-  var palm = '<path d="M0 0 C 6 8, 6 18, 0 28 C -6 18, -6 8, 0 0 Z" fill="#5c9a3f"/><line x1="0" y1="2" x2="0" y2="26" stroke="#3e7a2a" stroke-width="1"/>';
-  var candle = '<line x1="0" y1="0" x2="0" y2="5" stroke="#4a5560" stroke-width="1.2"/><rect x="-3" y="13" width="6" height="14" rx="1" fill="#f7efd9" stroke="#d9c9a0" stroke-width=".8"/>' +
-    '<path class="glow" d="M0 3 C 3 7, 3 10, 0 12 C -3 10, -3 7, 0 3 Z" fill="#f5b53a" style="color:#f5b53a"/>';
+  var palm = ['-7 -1 14 30', '<path d="M0 0 C 6 8, 6 18, 0 28 C -6 18, -6 8, 0 0 Z" fill="#5c9a3f"/><line x1="0" y1="2" x2="0" y2="26" stroke="#3e7a2a" stroke-width="1"/>'];
+  var candle = ['-7 -1 14 30', '<circle cx="0" cy="7" r="7" fill="#f5b53a" opacity=".25"/><rect x="-3" y="13" width="6" height="15" rx="1" fill="#f7efd9" stroke="#c9b680" stroke-width="1"/><path d="M0 1 C 3.4 6, 3.4 10, 0 12.5 C -3.4 10, -3.4 6, 0 1 Z" fill="#f5a52a"/>'];
 
+  // For each feast: what falls, the colors of the small specks between, how far things turn
+  // (in radians; 0 means they spin freely), the button's wording, and the greeting.
   var looks = {
-    enkutatash: { items: [flower], motion: 'sway', greet: ['መልካም አዲስ ዓመት', 'Happy Ethiopian New Year, ' + (feast.year || ey) + '.'] },
-    meskel: { items: [flower, cross, flower], motion: 'sway', greet: ['መልካም የመስቀል በዓል', 'Happy Meskel, the finding of the True Cross.'] },
-    genna: { items: [bulb(GREEN), bulb(GOLD), bulb(RED), bulb('#4f86c6')], motion: 'twinkle', greet: ['መልካም ገና', 'Merry Genna, Ethiopian Christmas.'] },
-    timket: { items: [umbrella(RED), umbrella(GREEN), umbrella(GOLD), umbrella('#6b3fa0')], motion: 'sway', greet: ['መልካም የጥምቀት በዓል', 'Happy Timket, Ethiopian Epiphany.'] },
-    hosanna: { items: [palm], motion: 'sway', greet: ['መልካም የሆሳዕና በዓል', 'Happy Hosanna, Palm Sunday.'] },
-    fasika: { items: [candle], motion: 'flicker', greet: ['መልካም ፋሲካ', 'Happy Fasika, Ethiopian Easter.'] }
+    enkutatash: { items: [flower], specks: ['#f6c628', GREEN], tilt: 0, name: 'flowers', greet: ['መልካም አዲስ ዓመት', 'Happy Ethiopian New Year, ' + (feast.year || ey) + '.'] },
+    meskel: { items: [flower, cross, flower], specks: ['#f6c628', GOLD], tilt: .35, name: 'flowers', greet: ['መልካም የመስቀል በዓል', 'Happy Meskel, the finding of the True Cross.'] },
+    genna: { items: [bulb(GREEN), bulb(GOLD), bulb(RED), bulb(BLUE)], specks: [GREEN, GOLD, RED, BLUE], tilt: .5, name: 'lights', greet: ['መልካም ገና', 'Merry Genna, Ethiopian Christmas.'] },
+    timket: { items: [umbrella(RED), umbrella(GREEN), umbrella(GOLD), umbrella(PURPLE)], specks: [RED, GREEN, GOLD, PURPLE], tilt: .3, name: 'umbrellas', greet: ['መልካም የጥምቀት በዓል', 'Happy Timket, Ethiopian Epiphany.'] },
+    hosanna: { items: [palm], specks: ['#5c9a3f', '#8fbf6f'], tilt: 0, name: 'palm leaves', greet: ['መልካም የሆሳዕና በዓል', 'Happy Hosanna, Palm Sunday.'] },
+    fasika: { items: [candle], specks: ['#f5b53a', GOLD], tilt: .2, name: 'candles', greet: ['መልካም ፋሲካ', 'Happy Fasika, Ethiopian Easter.'] }
   }[feast.key];
 
-  var SVG = 'http://www.w3.org/2000/svg';
-  var layer = document.createElement('div');
-  layer.className = 'festive festive-' + feast.key + ' ' + looks.motion;
-  layer.setAttribute('aria-hidden', 'true');
-  header.appendChild(layer);
-
-  // A wire drooping between pegs, with one ornament at the bottom of each droop.
-  function draw() {
-    var w = header.clientWidth, gap = w < 600 ? 64 : 84, n = Math.max(3, Math.round(w / gap)), step = w / n, sag = 9;
-    var wire = 'M0 1', items = '';
-    for (var i = 0; i < n; i++) {
-      var x0 = i * step, mid = x0 + step / 2;
-      wire += ' Q' + mid.toFixed(1) + ' ' + (1 + sag * 2) + ' ' + (x0 + step).toFixed(1) + ' 1';
-      items += '<g transform="translate(' + mid.toFixed(1) + ' ' + (1 + sag) + ')"><g class="orn" style="animation-delay:-' + ((i * 0.37) % 2.6).toFixed(2) + 's">' +
-        looks.items[i % looks.items.length] + '</g></g>';
-    }
-    layer.innerHTML = '<svg xmlns="' + SVG + '" width="' + w + '" height="52" viewBox="0 0 ' + w + ' 52"><path class="wire" d="' + wire + '"/>' + items + '</svg>';
-  }
-  draw();
-  var resizing;
-  addEventListener('resize', function () { clearTimeout(resizing); resizing = setTimeout(draw, 150); });
+  function svg(item) { return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + item[0] + '" width="66" height="66">' + item[1] + '</svg>'; }
 
   // A short greeting above the footer's "Last updated" line.
   var updated = document.querySelector('.site-footer .updated');
@@ -110,22 +87,90 @@
     updated.parentNode.insertBefore(note, updated);
   }
 
-  // On Enkutatash itself, a handful of adey abeba drift down once per visit to the site.
-  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches, seen;
-  try { seen = sessionStorage.getItem('adey-abeba'); sessionStorage.setItem('adey-abeba', '1'); } catch (e) {}
-  if (feast.key === 'enkutatash' && !calm && !seen && (forced || Math.abs(today - feast.day) <= 1)) {
-    var fall = document.createElement('div');
-    fall.className = 'festive-fall';
-    fall.setAttribute('aria-hidden', 'true');
-    for (var k = 0; k < 14; k++) {
-      var s = document.createElement('span');
-      s.innerHTML = '<svg viewBox="-12 -12 24 24" width="22" height="22">' + flower.split('<g transform="translate(0 13)">')[1].replace(/<\/g>$/, '') + '</svg>';
-      s.style.left = (4 + Math.random() * 92) + '%';
-      s.style.animationDelay = (Math.random() * 3).toFixed(2) + 's';
-      s.style.animationDuration = (5 + Math.random() * 3).toFixed(2) + 's';
-      fall.appendChild(s);
-    }
-    document.body.appendChild(fall);
-    setTimeout(function () { fall.remove(); }, 11500);
+  // Nothing falls for people who ask their device for less motion.
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  // The ornaments drift down over the whole page like snow, on a canvas that ignores the mouse.
+  var canvas = document.createElement('canvas'), ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  canvas.className = 'festive-fall';
+  canvas.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(canvas);
+
+  var pictures = looks.items.map(function (item) {
+    var img = new Image();
+    img.src = 'data:image/svg+xml,' + encodeURIComponent(svg(item));
+    return img;
+  });
+  var W, H, flakes = [], frame = 0, last = 0;
+
+  function flake(i, anywhere) {
+    var depth = Math.random(), speck = i % 5 > 1; // two ornaments for every three specks
+    return {
+      speck: speck, pick: i, x: Math.random() * W, y: anywhere ? Math.random() * H : -30,
+      size: speck ? 1.2 + depth * 1.8 : 13 + depth * 11, // near ones are larger, faster and clearer
+      alpha: speck ? .35 + depth * .35 : .4 + depth * .4,
+      speed: 16 + depth * 26, sway: 8 + Math.random() * 16, phase: Math.random() * 6.3, rate: .3 + Math.random() * .5,
+      turn: (Math.random() < .5 ? -1 : 1) * (.15 + Math.random() * .35)
+    };
   }
+  function size() {
+    var ratio = Math.min(devicePixelRatio || 1, 2), w = innerWidth, h = innerHeight;
+    var count = Math.round(Math.min(75, Math.max(28, w * h / 15000)));
+    if (W) flakes.forEach(function (f) { f.x *= w / W; });
+    W = w; H = h;
+    canvas.width = W * ratio; canvas.height = H * ratio;
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    while (flakes.length < count) flakes.push(flake(flakes.length, true));
+    flakes.length = count;
+  }
+  function draw(now) {
+    var dt = Math.min(.05, (now - last) / 1000), t = now / 1000;
+    last = now;
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < flakes.length; i++) {
+      var f = flakes[i];
+      f.y += f.speed * dt;
+      if (f.y > H + 30) f = flakes[i] = flake(i, false);
+      var x = f.x + Math.sin(t * f.rate + f.phase) * f.sway;
+      ctx.globalAlpha = f.alpha;
+      if (f.speck) {
+        ctx.fillStyle = looks.specks[f.pick % looks.specks.length];
+        ctx.beginPath(); ctx.arc(x, f.y, f.size, 0, 6.3); ctx.fill();
+      } else {
+        var img = pictures[f.pick % pictures.length];
+        if (!img.complete || !img.naturalWidth) continue;
+        ctx.save();
+        ctx.translate(x, f.y);
+        ctx.rotate(looks.tilt ? Math.sin(t * f.rate * 1.4 + f.phase) * looks.tilt : f.phase + t * f.turn);
+        ctx.drawImage(img, -f.size / 2, -f.size / 2, f.size, f.size);
+        ctx.restore();
+      }
+    }
+    frame = requestAnimationFrame(draw); // browsers pause this in background tabs
+  }
+
+  // A small button in the header stops and restarts it. The choice lasts until the next feast.
+  var button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'festive-button';
+  button.innerHTML = svg(looks.items[0]);
+  button.firstChild.setAttribute('aria-hidden', 'true');
+  header.querySelector('nav').appendChild(button);
+
+  function set(on) {
+    cancelAnimationFrame(frame);
+    if (on) { last = performance.now(); frame = requestAnimationFrame(draw); } else ctx.clearRect(0, 0, W, H);
+    var label = (on ? 'Stop' : 'Start') + ' the falling ' + looks.name;
+    button.setAttribute('aria-label', label); button.title = label;
+    button.classList.toggle('off', !on);
+  }
+  var falling = true;
+  try { falling = localStorage.getItem('festive-off') !== feast.key; } catch (e) {}
+  button.addEventListener('click', function () {
+    falling = !falling; set(falling);
+    try { if (falling) localStorage.removeItem('festive-off'); else localStorage.setItem('festive-off', feast.key); } catch (e) {}
+  });
+  addEventListener('resize', size);
+  size(); set(falling);
 })();

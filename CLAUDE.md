@@ -77,13 +77,13 @@ The name types out letter by letter in the middle of the screen, with a blinking
 
 ## EOTC feast decorations (`assets/festive.js`)
 
-Around major Ethiopian Orthodox feasts, a small garland hangs just under the header on every page, and a one-line Amharic and English greeting appears above the footer's "Last updated" line. Decorations are `aria-hidden`, `pointer-events: none`, never cover content, and don't move under `prefers-reduced-motion`. They also fade in with the header during the home opening.
+Around major Ethiopian Orthodox feasts, small ornaments drift down over every page like snow, and a one-line Amharic and English greeting appears above the footer's "Last updated" line. A round button in the header stops and restarts them; the choice is kept in `localStorage` (`festive-off`) until the next feast. The ornaments are drawn on one fixed `<canvas>` that is `aria-hidden` and `pointer-events: none`. Under `prefers-reduced-motion` nothing falls and there is no button. They fade in after the home opening.
 
 Dates are computed, never hard-coded, so they keep working every year:
 
-| Feast | Date rule | Shown | Garland |
+| Feast | Date rule | Shown | What falls |
 | --- | --- | --- | --- |
-| Enkutatash (New Year) | Meskerem 1 (Sept 11, or 12 before a Gregorian leap year) | 2 days before to 6 after | Adey abeba flowers, plus a one-time fall of flowers on the day |
+| Enkutatash (New Year) | Meskerem 1 (Sept 11, or 12 before a Gregorian leap year) | 2 days before to 6 after | Adey abeba flowers |
 | Meskel | Meskerem 17 (Sept 27 or 28) | Demera eve to the day after | Adey abeba and Meskel crosses |
 | Genna (Christmas) | Julian 25 December, so 7 January | 7 days before to 5 after | Lights in green, gold, red and blue |
 | Timket (Epiphany) | Tir 11 (Jan 19, or 20 in leap years) | Ketera eve to the day after | Ceremonial umbrellas |
@@ -92,8 +92,8 @@ Dates are computed, never hard-coded, so they keep working every year:
 
 - Ethiopian dates convert through Julian Day Numbers, with epoch `1724221` (Meskerem 1, year 1). The conversion is checked against known dates: Enkutatash on Sept 12, 2023, Timket on Jan 20, 2024, and Fasika on May 5, 2024.
 - Preview any feast on any page with `?festive=<key>`, using the keys `enkutatash`, `meskel`, `genna`, `timket`, `hosanna` and `fasika`.
-- To add a feast, add an entry to `feasts()` (day plus days before and after) and to `looks` (ornaments, motion and greeting). Ornaments are small SVG snippets drawn hanging from `(0, 0)`. The motion is `sway`, `twinkle` (animates `.glow`) or `flicker`.
-- Keep it subtle. Nothing should overlap text, block clicks or play sound, and nothing should loop across the screen; the Enkutatash flower fall plays once per session and removes itself.
+- To add a feast, add an entry to `feasts()` (day plus days before and after) and to `looks` (ornaments, speck colors, tilt, button wording and greeting). Each ornament is a `[viewBox, drawing]` SVG pair. `tilt` is how far it rocks in radians; `0` lets it spin.
+- Keep it subtle. Ornaments stay small and partly transparent so text is readable, and nothing should block clicks or play sound.
 - Greetings use real Ge'ez script in a `lang="am"` span. Instrument Sans has no Ethiopic glyphs, so the browser's system Ethiopic font is used.
 
 ## Writing style
